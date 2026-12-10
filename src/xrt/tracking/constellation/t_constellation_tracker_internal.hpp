@@ -18,7 +18,6 @@
 #include "util/u_var.h"
 #include "util/u_threading.h"
 #include "util/u_weak_ptr.hpp"
-#include "util/u_pinned.hpp"
 #include "util/u_sink.h"
 #include "util/u_frame.h"
 #include "util/u_frame_scribble.h"
@@ -203,7 +202,7 @@ public: // Methods
  *
  * Unmovable and uncopyable, since the pointers we pass out to the frame graph need to be stable.
  */
-struct Camera : util::BlobSinkBase<Camera>, xrt::auxiliary::util::Pinned
+struct Camera : util::BlobSinkBase<Camera>
 {
 public: // Fields
 	//! The owner tracker, so we can retrieve it from the blob sink callback
@@ -356,7 +355,7 @@ public: // Methods
  *
  * Unmovable and uncopyable, since the pointers we pass out (e.g. the IMU sink) need to be stable.
  */
-struct Device : public util::ImuSinkBase<Device>, public xrt::auxiliary::util::Pinned
+struct Device : public util::ImuSinkBase<Device>
 {
 public: // Fields
 	t_constellation_tracker_device_params params;
@@ -414,7 +413,7 @@ public: // Methods
  * Unmovable and uncopyable, since the pointers we return (e.g. the frame node and the cameras' back-pointers) need
  * to be stable.
  */
-struct ConstellationTracker : public util::FrameNodeBase<ConstellationTracker>, public xrt::auxiliary::util::Pinned
+struct ConstellationTracker : public util::FrameNodeBase<ConstellationTracker>
 {
 public: // Fields
 	xrt_tracking_origin tracking_origin = {};
